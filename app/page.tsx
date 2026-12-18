@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import vagas from "@/data/vagas.json";
+import dynamic from "next/dynamic"; // NOVO
+const Mapa = dynamic(() => import("./Mapa"), { ssr: false }); // NOVO
 
 const abas = ["junior", "trainee", "pleno", "senior"] as const;
 const nomes = { junior: "Júnior", trainee: "Trainee", pleno: "Pleno", senior: "Sênior" };
@@ -11,6 +13,8 @@ export default function Home() {
   const lista = vagas.filter((v) =>
     aba === "trainee" ? v.programa_trainee : v.nivel === aba
   );
+  const contagem: Record<string, number> = {};
+  lista.filter(v => v.modelo !== "remoto").forEach(v => { contagem[v.uf] = (contagem[v.uf] ?? 0) + 1; });
 
   return (
     <main className="max-w-5xl mx-auto p-6">
@@ -24,6 +28,7 @@ export default function Home() {
           </button>
         ))}
       </div>
+      <Mapa contagem={contagem} /> {/* NOVO */}
       <p className="mb-2">{lista.length} vagas</p>
       <ul className="space-y-3">
         {lista.map((v) => (
