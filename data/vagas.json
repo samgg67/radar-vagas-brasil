@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1", "fonte": "manual", "url_original": "https://...",
+    "titulo": "Analista de Dados Júnior", "empresa": "Empresa X",
+    "cidade": "Londrina", "uf": "PR", "modelo": "hibrido", "area": "dados",
+    "nivel": "junior", "nivel_inferido": false, "programa_trainee": false,
+    "inscricoes_ate": null, "salario_min": 3500, "salario_max": 4500,
+    "salario_informado": true, "habilidades": ["SQL", "Python", "Power BI"],
+    "anos_experiencia_pedidos": 1, "publicada_em": "2026-12-10",
+    "primeira_vez_vista": "2026-12-17", "ultima_vez_vista": "2026-12-17",
+    "status": "aberta"
+  }
+]
