@@ -3,8 +3,7 @@ import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useState } from "react";
 
-
-export default function Mapa({ contagem }: { contagem: Record<string, number> }) {
+export default function Mapa({ contagem, onSelect }: { contagem: Record<string, number>; onSelect: (uf: string) => void }) { // MUDOU
   const [geo, setGeo] = useState<any>(null);
   useEffect(() => { fetch("/brazil-states.geojson").then(r => r.json()).then(setGeo); }, []);
   const max = Math.max(1, ...Object.values(contagem));
@@ -16,7 +15,10 @@ export default function Mapa({ contagem }: { contagem: Record<string, number> })
       {geo && (
         <GeoJSON key={JSON.stringify(contagem)} data={geo}
           style={(f) => ({ fillColor: cor(contagem[f?.properties.sigla] ?? 0), fillOpacity: 1, color: "#fff", weight: 1 })}
-          onEachFeature={(f, layer) => layer.bindTooltip(`${f.properties.name}: ${contagem[f.properties.sigla] ?? 0} vagas`)} />
+          onEachFeature={(f, layer) => { 
+            layer.bindTooltip(`${f.properties.name}: ${contagem[f.properties.sigla] ?? 0} vagas`);
+            layer.on("click", () => onSelect(f.properties.sigla));
+          }} />
       )}
     </MapContainer>
   );
